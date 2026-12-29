@@ -22,6 +22,14 @@ const BACK = "back";
 
 const app = express();
 app.use(express.json());
+app.get('/health', async (req, res) => {
+    try {
+        await pool.query('SELECT 1');
+        res.json({ status: 'ok' });
+    } catch {
+        res.status(503).json({ status: 'unavailable' });
+    }
+});
 
 const MAIN_MENU_KEYBOARD = {
     keyboard: [
@@ -924,8 +932,10 @@ let reservations = {};
         console.log("✅ Database connected and reservations loaded");
 
         // راه‌اندازی زمانبند یادآوری (هر ۱۰ دقیقه)
-        setInterval(checkAndSendReminders, 10 * 60 * 1000);
-        setTimeout(checkAndSendReminders, 5000);
+        if (process.env.REMINDERS_ENABLED !== 'false') {
+            setInterval(checkAndSendReminders, 10 * 60 * 1000);
+            setTimeout(checkAndSendReminders, 5000);
+        }
 
         app.listen(PORT, () => {
             console.log(`🚀 BOT WEBHOOK SERVER RUNNING ON PORT ${PORT}...`);

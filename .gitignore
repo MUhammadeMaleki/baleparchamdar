@@ -9,3 +9,7 @@ node_modules/
 backups/
 *.xlsx
 *.xls
+*.pem
+*.key
+id_rsa*
+id_ed25519*
