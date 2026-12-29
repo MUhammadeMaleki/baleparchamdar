@@ -1,0 +1,18 @@
+{
+  "name": "bale-booking-bot",
+  "version": "1.0.0",
+  "description": "Telegram/Bale Reservation Bot",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.0",
+    "xlsx": "^0.18.5",
+    "jalaali-js": "^1.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
